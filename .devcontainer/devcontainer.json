@@ -1,7 +1,7 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the README at:
 // https://github.com/microsoft/vscode-dev-containers/tree/v0.245.0/containers/python-3
 {
-    "name": "Python 3",
+    "name": "python-openai-demos (Azure OpenAI)",
     "image": "mcr.microsoft.com/devcontainers/python:3.11-bullseye",
 
     "features": {
@@ -14,10 +14,7 @@
         "vscode": {
             // Set *default* container specific settings.json values on container create.
             "settings": {
-                "python.defaultInterpreterPath": "/usr/local/bin/python",
-                "files.exclude": {
-                    "__pycache__": true
-                }
+                "python.defaultInterpreterPath": "/usr/local/bin/python"
             },
 
             // Add the IDs of extensions you want installed when the container is created.
@@ -28,9 +25,6 @@
             ]
         }
     },
-
-    // Use 'forwardPorts' to make a list of ports inside the container available locally.
-    // "forwardPorts": [],
 
     // Use 'postCreateCommand' to run commands after the container is created.
     "postCreateCommand": "pip3 install --user -r requirements-dev.txt",
