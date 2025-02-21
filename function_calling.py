@@ -73,4 +73,5 @@ response = client.chat.completions.create(
 )
 
 print("Response:")
+print(response.choices[0].message.tool_calls[0].function.name)
 print(response.choices[0].message.tool_calls[0].function.arguments)
