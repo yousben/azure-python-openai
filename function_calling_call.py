@@ -78,10 +78,9 @@ print(f"Response from {MODEL_NAME} on {API_HOST}: \n")
 
 # Now actually call the function as indicated
 if response.choices[0].message.tool_calls:
-    print(response.choices[0].message.tool_calls[0].function.name)
-    print(response.choices[0].message.tool_calls[0].function.arguments)
-    function_name = response.choices[0].message.tool_calls[0].function.name
-    arguments = json.loads(response.choices[0].message.tool_calls[0].function.arguments)
+    tool_call = response.choices[0].message.tool_calls[0]
+    function_name = tool_call.function.name
+    arguments = json.loads(tool_call.function.arguments)
     if function_name == "lookup_weather":
         lookup_weather(**arguments)
 else:
